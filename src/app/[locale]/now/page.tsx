@@ -33,7 +33,7 @@ function NowContent() {
   const cards = [
     {
       title: t('buildingTitle'),
-      items: [t('building1'), t('building2'), t('building3'), t('building4')]
+      items: [t('building2'), t('building3'), t('building4')]
     },
     {
       title: t('learningTitle'),
@@ -41,7 +41,7 @@ function NowContent() {
     },
     {
       title: t('shippingTitle'),
-      items: [t('shipping1'), t('shipping2'), t('shipping3')]
+      items: [t('shipping2'), t('shipping3')]
     },
     {
       title: t('nextTitle'),

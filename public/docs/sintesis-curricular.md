@@ -8,9 +8,9 @@ Desarrollador Full-Stack y estudiante de Ingeniería en Sistemas en la UNERG, co
 
 ### Desarrollador Full-Stack Freelance — ZoomMergeLabs · Remoto
 
-Junio 2026 – Actualidad
+Junio 2026 – Noviembre 2026
 
-Desarrollo y mantenimiento de Meden, una plataforma de gestión fiscal, comercial y operativa. Trabajo principalmente en el cliente multiplataforma con Flutter y GetX, integrado con servicios Go desplegados en Railway. Me encargo de conectar y estabilizar contratos de API, corregir flujos de autenticación y sesión, y evolucionar módulos de clientes, facturación y cotizaciones CFDI, operaciones SAT y planes.
+Desarrollé y mantuve Meden, una plataforma de gestión fiscal, comercial y operativa. Trabajé principalmente en el cliente multiplataforma con Flutter y GetX, integrado con servicios Go desplegados en Railway. Me encargué de conectar y estabilizar contratos de API, corregir flujos de autenticación y sesión, y evolucionar módulos de clientes, facturación y cotizaciones CFDI, operaciones SAT y planes.
 
 ### Desarrollador Full-Stack · Remoto — KeoIT · Perú
 
