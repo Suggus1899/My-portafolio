@@ -45,8 +45,8 @@ Currently sharpening Java 21 + Spring Boot 3, cloud networking and observability
 ## Experience
 
 ### Freelance Full-Stack Developer · ZoomMergeLabs
-**June 2026 – Present**
-Develop and maintain Meden, a fiscal, commercial and operations management platform. Work primarily on the Flutter/GetX cross-platform client integrated with Go services on Railway, stabilizing API contracts and authentication flows while evolving client, CFDI invoicing and quoting, SAT operations and plan modules.
+**June 2026 – November 2026**
+Developed and maintained Meden, a fiscal, commercial and operations management platform. Worked primarily on the Flutter/GetX cross-platform client integrated with Go services on Railway, stabilizing API contracts and authentication flows while evolving client, CFDI invoicing and quoting, SAT operations and plan modules.
 
 ### Full-Stack Developer — Remote · KeoIT (Peru)
 **March 2026 – June 2026**
