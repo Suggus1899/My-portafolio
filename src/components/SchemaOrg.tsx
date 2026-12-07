@@ -1,13 +1,18 @@
+import type { AppLocale } from '@/i18n/routing';
+
 interface SchemaOrgProps {
   siteUrl: string;
+  locale: AppLocale;
+  jobTitle: string;
 }
 
-export default function SchemaOrg({ siteUrl }: SchemaOrgProps) {
+export default function SchemaOrg({ siteUrl, locale, jobTitle }: SchemaOrgProps) {
   const schema = {
     '@context': 'https://schema.org',
     '@type': 'Person',
     name: 'Gustavo Colina',
-    jobTitle: 'Full-Stack Developer',
+    jobTitle,
+    inLanguage: locale,
     url: siteUrl,
     sameAs: [
       'https://github.com/Suggus1899',
@@ -18,7 +23,7 @@ export default function SchemaOrg({ siteUrl }: SchemaOrgProps) {
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, '\u003c') }}
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, '\\u003c') }}
     />
   );
 }

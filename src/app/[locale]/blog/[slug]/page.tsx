@@ -2,8 +2,8 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { setRequestLocale, getTranslations } from 'next-intl/server';
 import { Link, routing } from '@/i18n/routing';
-import { getBlogPostBySlug, blogPosts, type AppLocale } from '@/data/blogPosts';
-import { getLocalizedAlternates, ogImage } from '@/lib/seo';
+import { getBlogPostBySlug, blogPosts } from '@/data/blogPosts';
+import { getLocalizedAlternates, ogImage, resolveAppLocale } from '@/lib/seo';
 
 export function generateStaticParams() {
   return routing.locales.flatMap((locale) =>
@@ -17,9 +17,7 @@ type PageProps = {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { locale, slug } = await params;
-  const appLocale = routing.locales.includes(locale as AppLocale)
-    ? (locale as AppLocale)
-    : routing.defaultLocale;
+  const appLocale = resolveAppLocale(locale);
 
   const post = getBlogPostBySlug(slug, appLocale);
   const tBlog = await getTranslations({ locale: appLocale, namespace: 'Blog' });
@@ -58,9 +56,7 @@ export default async function BlogPostPage({ params }: PageProps) {
   const { locale, slug } = await params;
   setRequestLocale(locale);
 
-  const appLocale = routing.locales.includes(locale as AppLocale)
-    ? (locale as AppLocale)
-    : routing.defaultLocale;
+  const appLocale = resolveAppLocale(locale);
 
   const post = getBlogPostBySlug(slug, appLocale);
 

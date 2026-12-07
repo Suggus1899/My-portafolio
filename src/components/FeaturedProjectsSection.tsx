@@ -1,8 +1,9 @@
 "use client";
 
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { motion } from "framer-motion";
 import { ArrowUpRight, Github } from "lucide-react";
+import { Link } from "@/i18n/routing";
 import type { Project } from "@/types";
 import repos from "../repos.json";
 
@@ -10,7 +11,6 @@ const FEATURED_PROJECT_IDS = ["visitors", "trickreport", "chiguire"];
 
 export default function FeaturedProjectsSection() {
   const t = useTranslations("Projects");
-  const locale = useLocale();
   const projects = FEATURED_PROJECT_IDS.flatMap((id) => {
     const repo = repos.find((project) => project.id === id);
     return repo ? [{ ...repo, ...t.raw(`items.${id}`) } as Project] : [];
@@ -35,13 +35,13 @@ export default function FeaturedProjectsSection() {
             {t("featuredDescription")}
           </p>
         </div>
-        <a
-          href={`/${locale}/projects`}
+        <Link
+          href="/projects"
           className="inline-flex min-h-11 w-full items-center justify-center gap-2 border-2 border-zinc-900 bg-white px-4 py-2 text-sm font-bold uppercase tracking-wide text-zinc-900 transition-colors hover:bg-zinc-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-900 dark:border-zinc-100 dark:bg-zinc-950 dark:text-zinc-100 dark:hover:bg-zinc-900 dark:focus-visible:outline-zinc-100 sm:w-auto"
         >
           {t("viewAll")}
           <ArrowUpRight size={16} aria-hidden="true" />
-        </a>
+        </Link>
       </div>
 
       <div className="grid gap-4 md:grid-cols-2">
@@ -74,13 +74,13 @@ export default function FeaturedProjectsSection() {
                 </div>
                 <div className="mt-5 flex w-full flex-wrap gap-2">
                   {isLead && (
-                    <a
-                      href={`/${locale}/blog/caso-de-estudio-logmaster`}
+                    <Link
+                      href="/blog/caso-de-estudio-logmaster"
                       className="inline-flex min-h-11 items-center justify-center gap-1.5 border-2 border-zinc-900 bg-zinc-900 px-3 py-2 text-xs font-bold uppercase tracking-wide text-white transition-colors hover:bg-zinc-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-900 dark:border-zinc-100 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-300 dark:focus-visible:outline-zinc-100"
                     >
                       {t("caseStudy")}
                       <ArrowUpRight size={14} aria-hidden="true" />
-                    </a>
+                    </Link>
                   )}
                   {project.url && (
                     <a

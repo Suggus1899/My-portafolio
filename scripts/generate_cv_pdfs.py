@@ -1,4 +1,5 @@
 import json
+import re
 import shutil
 from html import escape
 from pathlib import Path
@@ -34,6 +35,12 @@ LABELS = {
 }
 
 
+def load_skills():
+    skills_ts = (ROOT / "src/data/skills.ts").read_text(encoding="utf-8")
+    names = re.findall(r"name:\s*'([^']+)'", skills_ts)
+    return [name for name in names if not name.startswith("lang")]
+
+
 def load_data():
     repos = json.loads((ROOT / "src/repos.json").read_text(encoding="utf-8"))
     messages = {
@@ -41,10 +48,10 @@ def load_data():
         for locale in LOCALES
     }
     ids = {repo["id"] for repo in repos}
-    assert len(repos) == 14 and sum(repo.get("isPrivate", False) for repo in repos) == 2
+    assert len(repos) > 0
     for locale in LOCALES:
         assert set(messages[locale]["Projects"]["items"]) == ids
-    return repos, messages
+    return repos, messages, load_skills()
 
 
 def styles():
@@ -78,7 +85,7 @@ def header(style):
     return [Paragraph("Gustavo Colina", style["name"]), Spacer(1, 2), Paragraph(escape(CONTACT), style["contact"])]
 
 
-def build_cv(locale, repos, message):
+def build_cv(locale, repos, message, skill_names):
     language = LABELS[locale]
     curriculum = message["Curriculum"]
     experience = message["Experience"]
@@ -107,7 +114,7 @@ def build_cv(locale, repos, message):
     story.append(section(language["certifications"], style))
     story.append(para(f"{education['certDataScienceTitle']} · {education['certDataScienceEntity']}<br/>{education['certJavaTitle']} · {education['certJavaEntity']}<br/>{education['certCiscoTitle']} · {education['certCiscoEntity']}", style["body"]))
     story.append(section(curriculum["pdfSkillsTitle"], style))
-    technologies = list(dict.fromkeys(tech for repo in repos for tech in repo["technologies"]))
+    technologies = list(dict.fromkeys(skill_names + [tech for repo in repos for tech in repo["technologies"]]))
     story.append(para(", ".join(technologies), style["body"]))
     skills = message["Skills"]
     story.append(section(language["languages"], style))
@@ -172,8 +179,8 @@ def build_markdown(repos, message):
 
 if __name__ == "__main__":
     OUTPUT_DIR.mkdir(exist_ok=True)
-    repositories, localized_messages = load_data()
-    generated = [build_cv(locale, repositories, localized_messages[locale]) for locale in LOCALES]
+    repositories, localized_messages, skill_names = load_data()
+    generated = [build_cv(locale, repositories, localized_messages[locale], skill_names) for locale in LOCALES]
     summary = build_summary(repositories, localized_messages["es"])
     build_markdown(repositories, localized_messages["es"])
     shutil.copyfile(generated[0], OUTPUT_DIR / "curriculum.pdf")

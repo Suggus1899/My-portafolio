@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { setRequestLocale } from 'next-intl/server';
 import { getTranslations } from 'next-intl/server';
 import ServicesSection from '@/components/ServicesSection';
-import { getLocalizedAlternates, getPageSocial } from '@/lib/seo';
+import { getLocalizedAlternates, getPageSocial, resolveAppLocale } from '@/lib/seo';
 
 export async function generateMetadata({
   params
@@ -10,13 +10,14 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: 'Services' });
+  const appLocale = resolveAppLocale(locale);
+  const t = await getTranslations({ locale: appLocale, namespace: 'Services' });
 
   return {
     title: `${t('title')} | Gustavo Colina`,
     description: t('subtitle'),
-    alternates: getLocalizedAlternates(locale as 'es' | 'en' | 'fr' | 'it', '/services'),
-    ...getPageSocial(locale as 'es' | 'en' | 'fr' | 'it', '/services', `${t('title')} | Gustavo Colina`, t('subtitle'))
+    alternates: getLocalizedAlternates(appLocale, '/services'),
+    ...getPageSocial(appLocale, '/services', `${t('title')} | Gustavo Colina`, t('subtitle'))
   };
 }
 

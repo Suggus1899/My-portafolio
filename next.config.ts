@@ -11,7 +11,7 @@ const csp = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline'${process.env.NODE_ENV === 'development' ? " 'unsafe-eval'" : ''} https://va.vercel-scripts.com${live}`,
   `style-src 'self' 'unsafe-inline'${live}`,
-  `img-src 'self' data: blob: https://github.com https://avatars.githubusercontent.com${live}${live && ' https://vercel.com'}`,
+  `img-src 'self' data: blob:${live}${live && ' https://vercel.com'}`,
   `font-src 'self' data:${live}${live && ' https://assets.vercel.com'}`,
   `connect-src 'self' https://api.emailjs.com https://vitals.vercel-insights.com${live}${live && ' wss://ws-us3.pusher.com'}`,
   `frame-src 'self'${live}`,
@@ -34,10 +34,6 @@ const nextConfig: NextConfig = {
   allowedDevOrigins: ['127.0.0.1', 'localhost'],
   images: {
     qualities: [75, 85],
-    remotePatterns: [
-      { protocol: 'https', hostname: 'github.com' },
-      { protocol: 'https', hostname: 'avatars.githubusercontent.com' },
-    ],
   },
   async headers() {
     return [{ source: '/:path*', headers: securityHeaders }];

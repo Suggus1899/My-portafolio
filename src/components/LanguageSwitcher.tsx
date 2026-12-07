@@ -1,13 +1,11 @@
 'use client';
 
 import { useLocale, useTranslations } from 'next-intl';
-import { usePathname, useRouter, routing } from '@/i18n/routing';
+import { usePathname, useRouter, type AppLocale } from '@/i18n/routing';
 import { Languages, ChevronDown, Check } from 'lucide-react';
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect, useId } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Image from 'next/image';
-
-type AppLocale = (typeof routing.locales)[number];
 
 const languages: Array<{ code: AppLocale; shortName: string; nativeName: string; flagSrc: string }> = [
   { code: 'en', shortName: 'EN', nativeName: 'English', flagSrc: '/flags/us.svg' },
@@ -16,7 +14,7 @@ const languages: Array<{ code: AppLocale; shortName: string; nativeName: string;
   { code: 'it', shortName: 'IT', nativeName: 'Italiano', flagSrc: '/flags/it.svg' },
 ];
 
-export default function LanguageSwitcher() {
+export default function LanguageSwitcher({ openUp = false }: { openUp?: boolean }) {
   const locale = useLocale();
   const t = useTranslations('Navigation');
   const router = useRouter();
@@ -24,6 +22,7 @@ export default function LanguageSwitcher() {
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
+  const menuId = useId();
 
   const currentLanguage = languages.find((lang) => lang.code === locale) || languages[0];
 
@@ -55,7 +54,7 @@ export default function LanguageSwitcher() {
         onClick={() => setIsOpen(!isOpen)}
         type="button"
         aria-expanded={isOpen}
-        aria-controls="language-menu"
+        aria-controls={menuId}
         aria-label={`${t('language')}: ${currentLanguage.nativeName}`}
         className="group flex items-center gap-2.5 rounded-xl border border-zinc-200/80 bg-white/80 px-3 py-2 text-sm text-zinc-700 shadow-sm transition-all hover:-translate-y-0.5 hover:border-zinc-300 hover:bg-white hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 dark:focus-visible:ring-zinc-100 dark:border-zinc-700/70 dark:bg-zinc-900/70 dark:text-zinc-200 dark:hover:border-zinc-600 dark:hover:bg-zinc-900"
       >
@@ -74,13 +73,13 @@ export default function LanguageSwitcher() {
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            initial={{ opacity: 0, y: 10, scale: 0.95 }}
+            initial={{ opacity: 0, y: openUp ? -10 : 10, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 10, scale: 0.95 }}
+            exit={{ opacity: 0, y: openUp ? -10 : 10, scale: 0.95 }}
             transition={{ duration: 0.15, ease: 'easeOut' }}
-            className="absolute right-0 mt-2 w-48 overflow-hidden rounded-2xl border border-zinc-200/90 bg-white/95 shadow-xl backdrop-blur-md dark:border-zinc-700/80 dark:bg-zinc-950/95 z-[100]"
+            className={`absolute ${openUp ? 'left-0 bottom-full mb-2' : 'right-0 mt-2'} w-48 overflow-hidden rounded-2xl border border-zinc-200/90 bg-white/95 shadow-xl backdrop-blur-md dark:border-zinc-700/80 dark:bg-zinc-950/95 z-[100]`}
           >
-            <div id="language-menu" className="py-1.5">
+            <div id={menuId} className="py-1.5">
               {languages.map((lang) => (
                 <button
                   key={lang.code}

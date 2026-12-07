@@ -6,5 +6,7 @@ export const routing = defineRouting({
   defaultLocale: "es",
 });
 
+export type AppLocale = (typeof routing.locales)[number];
+
 export const { Link, redirect, usePathname, useRouter, getPathname } =
   createNavigation(routing);

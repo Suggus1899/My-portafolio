@@ -9,18 +9,6 @@ export type Project = {
   isPrivate?: boolean;
 };
 
-// Legacy Service type - kept for backward compatibility
-export type Service = {
-  id: string;
-  category: string;
-  title: string;
-  summary: string;
-  includes: string[];
-  deliverables: string[];
-  eta: string;
-};
-
-// New Service types
 export type ServiceDetail = {
   id: string;
   title: string;
@@ -40,10 +28,4 @@ export type ServiceCategory = {
   name: string;
   description: string;
   services: ServiceDetail[];
-};
-
-export type ContactCTAs = {
-  whatsapp: string;
-  email: string;
-  calendar?: string;
 };

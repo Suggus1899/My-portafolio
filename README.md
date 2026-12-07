@@ -31,7 +31,8 @@ Open [http://localhost:3000](http://localhost:3000).
 | Command | Description |
 |---|---|
 | `pnpm dev` | Dev server |
-| `pnpm build` | Production build (also the verification step — no test runner) |
+| `pnpm test` | Integrity checks (i18n parity, skills/icons, public assets) |
+| `pnpm build` | Production build |
 | `pnpm lint` | ESLint |
 
 ## Structure
@@ -44,7 +45,7 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ## Deployment
 
-Deployed on Vercel. `NEXT_PUBLIC_SITE_URL` controls canonical URLs and OG metadata.
+Deployed on Vercel. Copy `.env.example` to `.env.local` for local contact form testing; `NEXT_PUBLIC_SITE_URL` controls canonical URLs and OG metadata, and `NEXT_PUBLIC_EMAILJS_*` variables enable the EmailJS contact form.
 
 `vercel.json` uses Corepack to run the pinned pnpm version for installation and builds. Keep `pnpm-lock.yaml` committed; do not generate `package-lock.json` or use npm to install project dependencies.
 

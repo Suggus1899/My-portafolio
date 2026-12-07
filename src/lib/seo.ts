@@ -1,11 +1,15 @@
 import type { Metadata } from 'next';
-import { routing } from '@/i18n/routing';
+import { routing, type AppLocale } from '@/i18n/routing';
 import { SITE_URL } from '@/config/constants';
-
-type AppLocale = (typeof routing.locales)[number];
 
 export const ogLocale: Record<AppLocale, string> = { es: 'es_ES', en: 'en_US', fr: 'fr_FR', it: 'it_IT' };
 export const ogImage = { url: `${SITE_URL}/og-image.png`, width: 1200, height: 630, alt: 'Gustavo Colina' };
+
+export function resolveAppLocale(locale: string): AppLocale {
+  return routing.locales.includes(locale as AppLocale)
+    ? (locale as AppLocale)
+    : routing.defaultLocale;
+}
 
 export function getLocalizedAlternates(locale: AppLocale, pathname = '') {
   return {

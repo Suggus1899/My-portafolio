@@ -5,6 +5,7 @@ import { motion } from 'framer-motion';
 import Image from 'next/image';
 import { useState } from 'react';
 import { ArrowUpRight, Mail, Github, FileText } from 'lucide-react';
+import { Link } from '@/i18n/routing';
 
 const PROFILE_IMAGE_PATH = '/profile-photo.png';
 const PROFILE_IMAGE_FALLBACK = '/profile-photo-placeholder.svg';
@@ -22,7 +23,7 @@ export default function HeroSection() {
         transition={{ duration: 0.8, ease: "easeOut" }}
         className="relative z-10 mx-auto max-w-5xl"
       >
-        <div className="grid items-start gap-6 md:grid-cols-[250px,1fr] md:gap-10">
+        <div className="grid items-start gap-6 md:grid-cols-[250px_1fr] md:gap-10">
           <aside className="mx-auto w-full max-w-[180px] sm:max-w-[220px] md:max-w-[250px]">
             <div className="border-2 border-zinc-900 bg-white p-2 dark:border-zinc-100 dark:bg-zinc-950">
               <div className="relative aspect-square overflow-hidden border-2 border-zinc-900 dark:border-zinc-100">
@@ -87,13 +88,13 @@ export default function HeroSection() {
             </p>
 
             <div className="mt-6 sm:mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4 md:justify-start">
-              <a
-                href={`/${locale}/projects`}
+              <Link
+                href="/projects"
                 className="inline-flex min-h-11 w-full items-center justify-center gap-2 border-2 border-zinc-900 bg-zinc-900 px-6 py-3 text-base font-bold uppercase tracking-wider text-white transition-colors hover:bg-zinc-700 dark:border-zinc-100 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-300 sm:w-auto sm:px-8"
               >
                 {t('viewProjects')}
                 <ArrowUpRight size={18} aria-hidden="true" />
-              </a>
+              </Link>
               <a
                 href="#contact"
                 className="inline-flex min-h-11 w-full items-center justify-center border-2 border-zinc-900 bg-white px-6 py-3 text-base font-bold uppercase tracking-wider text-zinc-900 transition-colors hover:bg-zinc-100 dark:border-zinc-100 dark:bg-zinc-950 dark:text-zinc-100 dark:hover:bg-zinc-900 sm:w-auto sm:px-8"

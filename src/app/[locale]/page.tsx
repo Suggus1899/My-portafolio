@@ -1,5 +1,5 @@
 import { setRequestLocale } from 'next-intl/server';
-import { routing } from '@/i18n/routing';
+import { resolveAppLocale } from '@/lib/seo';
 import HeroSection from '@/components/HeroSection';
 import FeaturedProjectsSection from '@/components/FeaturedProjectsSection';
 import CurriculumSummarySection from '@/components/CurriculumSummarySection';
@@ -11,14 +11,10 @@ import EducationSection from '@/components/EducationSection';
 import AvailabilitySection from '@/components/AvailabilitySection';
 import ContactSection from '@/components/ContactSection';
 
-type AppLocale = (typeof routing.locales)[number];
-
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const appLocale = routing.locales.includes(locale as AppLocale)
-    ? (locale as AppLocale)
-    : routing.defaultLocale;
+  const appLocale = resolveAppLocale(locale);
 
   return (
     <div className="flex flex-col items-center w-full">

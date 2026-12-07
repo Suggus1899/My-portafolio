@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { useFocusTrap } from '@/hooks/useFocusTrap';
 import { MessageCircle, Mail, X } from 'lucide-react';
-import type { ServiceCategory, ServiceDetail } from '@/types';
+import type { ServiceCategory } from '@/types';
 import { WHATSAPP_NUMBER, EMAIL } from '@/config/constants';
 
 export default function ServicesSection() {
@@ -43,17 +43,6 @@ export default function ServicesSection() {
     return () => window.removeEventListener('keydown', onEscape);
   }, []);
 
-  const handleWhatsApp = (service: ServiceDetail) => {
-    const text = encodeURIComponent(t('whatsappServiceMessage', { title: service.title }));
-    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${text}`, '_blank');
-  };
-
-  const handleEmail = (service: ServiceDetail) => {
-    const subject = encodeURIComponent(t('emailServiceSubject', { title: service.title }));
-    const body = encodeURIComponent(t('emailServiceBody', { title: service.title }));
-    window.open(`mailto:${EMAIL}?subject=${subject}&body=${body}`, '_blank');
-  };
-
   return (
     <section id="services" className="py-24 px-6 max-w-6xl mx-auto w-full">
       <h1 className="text-3xl font-space font-black uppercase mb-4 tracking-tight">{t('title')}</h1>
@@ -72,6 +61,7 @@ export default function ServicesSection() {
             key={category.id}
             type="button"
             onClick={() => setSelectedCategory(category.id)}
+            aria-pressed={selectedCategory === category.id}
             className={`px-4 py-2 text-sm font-bold uppercase tracking-wide border-2 transition-all ${
               selectedCategory === category.id
                 ? 'bg-zinc-900 text-white border-zinc-900 dark:bg-zinc-100 dark:text-zinc-900 dark:border-zinc-100'
@@ -233,22 +223,22 @@ export default function ServicesSection() {
 
             {/* Contact CTAs */}
             <div className="mt-6 flex flex-wrap gap-3">
-              <button
-                type="button"
-                onClick={() => handleWhatsApp(selectedService)}
+              <a
+                href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(t('whatsappServiceMessage', { title: selectedService.title }))}`}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 border-2 border-zinc-900 bg-zinc-900 px-4 py-2 text-sm font-bold uppercase tracking-wide text-white hover:bg-zinc-700 dark:border-zinc-100 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-300"
               >
-                <MessageCircle size={16} />
+                <MessageCircle size={16} aria-hidden="true" />
                 {t('contactCTAs.whatsapp')}
-              </button>
-              <button
-                type="button"
-                onClick={() => handleEmail(selectedService)}
+              </a>
+              <a
+                href={`mailto:${EMAIL}?subject=${encodeURIComponent(t('emailServiceSubject', { title: selectedService.title }))}&body=${encodeURIComponent(t('emailServiceBody', { title: selectedService.title }))}`}
                 className="inline-flex items-center gap-2 border-2 border-zinc-900 bg-white px-4 py-2 text-sm font-bold uppercase tracking-wide text-zinc-900 hover:bg-zinc-100 dark:border-zinc-100 dark:bg-zinc-950 dark:text-zinc-100 dark:hover:bg-zinc-900"
               >
-                <Mail size={16} />
+                <Mail size={16} aria-hidden="true" />
                 {t('contactCTAs.email')}
-              </button>
+              </a>
             </div>
           </div>
         </div>

@@ -20,7 +20,7 @@ export const blogPosts: BlogPost[] = [
     slug: 'caso-de-estudio-logmaster',
     date: '2026-08-05',
     readTime: '6 min',
-    tags: ['Case Study', 'Electron', 'SQLCipher', 'Security'],
+    tags: ['Case Study', 'Go', 'React', 'PostgreSQL'],
     title: {
       es: 'Caso de estudio: LogMaster — gestión digital de visitantes',
       en: 'Case Study: LogMaster — Digital Visitor Management',
@@ -147,7 +147,7 @@ export const blogPosts: BlogPost[] = [
       ],
       it: [
         'Il problema N+1 è il killer silenzioso delle prestazioni nelle applicazioni Spring Boot con dati relazionali.',
-        'Si verifica quando si carica un entità e poi si accede alle sue collezioni lazy, eseguendo una query aggiuntiva per ogni elemento.',
+        'Si verifica quando si carica un’entità e poi si accede alle sue collezioni lazy, eseguendo una query aggiuntiva per ogni elemento.',
         'La soluzione moderna più pulita è utilizzare @EntityGraph nei repository Spring Data JPA per definire dinamicamente quali relazioni caricare.'
       ]
     }
@@ -158,22 +158,22 @@ export const blogPosts: BlogPost[] = [
     readTime: '5 min',
     tags: ['Node.js', 'Backend', 'API'],
     title: {
-      es: 'Diseno API-First en Node.js para proyectos escalables',
+      es: 'Diseño API-First en Node.js para proyectos escalables',
       en: 'API-First Design in Node.js for Scalable Projects',
-      fr: 'Conception API-First en Node.js pour des projets evolutifs',
+      fr: 'Conception API-First en Node.js pour des projets évolutifs',
       it: 'Design API-First in Node.js per progetti scalabili'
     },
     excerpt: {
-      es: 'Como definir contratos, versionado y validaciones desde el inicio para evitar deuda tecnica.',
+      es: 'Cómo definir contratos, versionado y validaciones desde el inicio para evitar deuda técnica.',
       en: 'How to define contracts, versioning and validation early to avoid technical debt.',
-      fr: 'Comment definir les contrats, le versioning et la validation des le debut pour eviter la dette technique.',
-      it: 'Come definire contratti, versioning e validazione fin dall inizio per evitare debito tecnico.'
+      fr: 'Comment définir les contrats, le versioning et la validation dès le début pour éviter la dette technique.',
+      it: 'Come definire contratti, versioning e validazione fin dall’inizio per evitare debito tecnico.'
     },
     content: {
       es: [
-        'Cuando un proyecto crece rapido, el backend suele romperse por cambios sin contrato. API-First ayuda a evitar eso.',
-        'El flujo recomendado es: disenar endpoints y payloads, documentar con OpenAPI y luego implementar.',
-        'Tambien es clave separar validaciones de entrada y logica de dominio para mantener el codigo limpio.'
+        'Cuando un proyecto crece rápido, el backend suele romperse por cambios sin contrato. API-First ayuda a evitar eso.',
+        'El flujo recomendado es: diseñar endpoints y payloads, documentar con OpenAPI y luego implementar.',
+        'También es clave separar validaciones de entrada y lógica de dominio para mantener el código limpio.'
       ],
       en: [
         'When a project grows fast, backend failures often come from contract drift. API-First prevents that.',
@@ -181,14 +181,14 @@ export const blogPosts: BlogPost[] = [
         'It also helps to keep request validation separate from domain logic for cleaner architecture.'
       ],
       fr: [
-        'Quand un projet evolue vite, le backend casse souvent a cause d un contrat instable. API-First reduit ce risque.',
-        'Le flux conseille: definir les endpoints et payloads, documenter avec OpenAPI puis implementer.',
-        'Il est utile de separer la validation des requetes de la logique metier.'
+        'Quand un projet évolue vite, le backend casse souvent à cause d’un contrat instable. API-First réduit ce risque.',
+        'Le flux conseillé : définir les endpoints et payloads, documenter avec OpenAPI puis implémenter.',
+        'Il est utile de séparer la validation des requêtes de la logique métier.'
       ],
       it: [
         'Quando un progetto cresce rapidamente, il backend si rompe spesso per contratti instabili. API-First aiuta a evitarlo.',
         'Un flusso utile: progettare endpoint e payload, documentare con OpenAPI e poi implementare.',
-        'Separare la validazione delle richieste dalla logica di dominio migliora la manutenibilita.'
+        'Separare la validazione delle richieste dalla logica di dominio migliora la manutenibilità.'
       ]
     }
   },
@@ -198,22 +198,22 @@ export const blogPosts: BlogPost[] = [
     readTime: '4 min',
     tags: ['Cloud', 'Networking', 'AWS'],
     title: {
-      es: 'Networking en Cloud para backend: lo minimo que debes dominar',
+      es: 'Networking en Cloud para backend: lo mínimo que debes dominar',
       en: 'Cloud Networking for Backend Engineers: The Minimum You Should Master',
-      fr: 'Reseau Cloud pour backend: le minimum a maitriser',
+      fr: 'Réseau Cloud pour backend : le minimum à maîtriser',
       it: 'Networking Cloud per backend: il minimo da padroneggiare'
     },
     excerpt: {
-      es: 'VPC, subredes, reglas y balanceadores explicados con enfoque practico para APIs.',
+      es: 'VPC, subredes, reglas y balanceadores explicados con enfoque práctico para APIs.',
       en: 'VPCs, subnets, rules and load balancers explained with a practical API-first mindset.',
-      fr: 'VPC, sous-reseaux, regles et load balancers expliques de facon pratique pour les APIs.',
+      fr: 'VPC, sous-réseaux, règles et load balancers expliqués de façon pratique pour les APIs.',
       it: 'VPC, subnet, regole e load balancer spiegati in modo pratico per API.'
     },
     content: {
       es: [
-        'No necesitas ser especialista en redes para desplegar bien un backend, pero si dominar lo esencial.',
-        'Conocer VPC, subred publica/privada y grupos de seguridad reduce errores de despliegue.',
-        'Tambien conviene separar entornos y aplicar principio de menor privilegio desde el inicio.'
+        'No necesitas ser especialista en redes para desplegar bien un backend, pero sí dominar lo esencial.',
+        'Conocer VPC, subred pública/privada y grupos de seguridad reduce errores de despliegue.',
+        'También conviene separar entornos y aplicar principio de menor privilegio desde el inicio.'
       ],
       en: [
         'You do not need to be a networking expert to deploy backend services, but you need the fundamentals.',
@@ -221,14 +221,14 @@ export const blogPosts: BlogPost[] = [
         'Separate environments and apply least privilege from day one.'
       ],
       fr: [
-        'Vous n avez pas besoin d etre expert reseau, mais vous devez maitriser les bases.',
-        'Comprendre VPC, sous-reseaux publics/prives et security groups evite des erreurs de production.',
-        'Separez les environnements et appliquez le principe du moindre privilege des le depart.'
+        'Vous n’avez pas besoin d’être expert réseau, mais vous devez maîtriser les bases.',
+        'Comprendre VPC, sous-réseaux publics/privés et security groups évite des erreurs de production.',
+        'Séparez les environnements et appliquez le principe du moindre privilège dès le départ.'
       ],
       it: [
-        'Non serve essere esperti di rete, ma e fondamentale conoscere le basi.',
+        'Non serve essere esperti di rete, ma è fondamentale conoscere le basi.',
         'Capire VPC, subnet pubbliche/private e security group evita errori comuni in produzione.',
-        'Separa gli ambienti e applica il principio del privilegio minimo fin dall inizio.'
+        'Separa gli ambienti e applica il principio del privilegio minimo fin dall’inizio.'
       ]
     }
   },
@@ -240,19 +240,19 @@ export const blogPosts: BlogPost[] = [
     title: {
       es: 'Prompt engineering aplicado a flujos reales de desarrollo',
       en: 'Prompt Engineering for Real Development Workflows',
-      fr: 'Prompt engineering applique aux vrais flux de developpement',
+      fr: 'Prompt engineering appliqué aux vrais flux de développement',
       it: 'Prompt engineering applicato ai flussi reali di sviluppo'
     },
     excerpt: {
-      es: 'Patrones de prompts para documentar, refactorizar y acelerar tareas sin perder criterio tecnico.',
+      es: 'Patrones de prompts para documentar, refactorizar y acelerar tareas sin perder criterio técnico.',
       en: 'Prompt patterns for docs, refactors and faster delivery without sacrificing technical judgment.',
-      fr: 'Modeles de prompts pour documentation, refactor et execution plus rapide sans perdre la qualite.',
-      it: 'Pattern di prompt per documentazione, refactor e velocita senza perdere qualita tecnica.'
+      fr: 'Modèles de prompts pour documentation, refactor et exécution plus rapide sans perdre la qualité.',
+      it: 'Pattern di prompt per documentazione, refactor e velocità senza perdere qualità tecnica.'
     },
     content: {
       es: [
-        'Usar IA bien no es delegar criterio: es estructurar mejor el trabajo para iterar mas rapido.',
-        'Los mejores prompts incluyen contexto de arquitectura, restricciones y criterio de exito.',
+        'Usar IA bien no es delegar criterio: es estructurar mejor el trabajo para iterar más rápido.',
+        'Los mejores prompts incluyen contexto de arquitectura, restricciones y criterio de éxito.',
         'Siempre valida cambios con pruebas y lint antes de dar una tarea por cerrada.'
       ],
       en: [
@@ -261,12 +261,12 @@ export const blogPosts: BlogPost[] = [
         'Always validate outputs with tests and lint before closing work.'
       ],
       fr: [
-        'Bien utiliser l IA ne signifie pas deleguer votre jugement. Cela signifie mieux structurer le travail.',
-        'Les meilleurs prompts incluent contexte d architecture, contraintes et criteres de succes.',
-        'Validez toujours avec tests et lint avant de considerer une tache terminee.'
+        'Bien utiliser l’IA ne signifie pas déléguer votre jugement. Cela signifie mieux structurer le travail.',
+        'Les meilleurs prompts incluent contexte d’architecture, contraintes et critères de succès.',
+        'Validez toujours avec tests et lint avant de considérer une tâche terminée.'
       ],
       it: [
-        'Usare bene l IA non significa delegare il giudizio tecnico, ma strutturare meglio il lavoro.',
+        'Usare bene l’IA non significa delegare il giudizio tecnico, ma strutturare meglio il lavoro.',
         'I prompt migliori includono contesto architetturale, vincoli e criteri di successo.',
         'Valida sempre con test e lint prima di chiudere un task.'
       ]
@@ -278,22 +278,22 @@ export const blogPosts: BlogPost[] = [
     readTime: '7 min',
     tags: ['Java', 'Spring Boot', 'Security'],
     title: {
-      es: 'Spring Security para APIs REST: autenticacion sin magia',
+      es: 'Spring Security para APIs REST: autenticación sin magia',
       en: 'Spring Security for REST APIs: Authentication Without Magic',
-      fr: 'Spring Security pour les APIs REST: authentification sans magie',
+      fr: 'Spring Security pour les APIs REST : authentification sans magie',
       it: 'Spring Security per API REST: autenticazione senza magia'
     },
     excerpt: {
-      es: 'Como configurar JWT, roles y permisos en Spring Boot de forma explícita y mantenible.',
+      es: 'Cómo configurar JWT, roles y permisos en Spring Boot de forma explícita y mantenible.',
       en: 'How to configure JWT, roles and permissions in Spring Boot in an explicit and maintainable way.',
-      fr: 'Comment configurer JWT, roles et permissions dans Spring Boot de maniere explicite et maintenable.',
+      fr: 'Comment configurer JWT, rôles et permissions dans Spring Boot de manière explicite et maintenable.',
       it: 'Come configurare JWT, ruoli e permessi in Spring Boot in modo esplicito e manutenibile.'
     },
     content: {
       es: [
-        'Spring Security puede parecer complicado, pero la clave esta en entender su cadena de filtros y configurar explicitamente lo que necesitas.',
-        'Para APIs REST stateless, lo mas limpio es deshabilitar sesiones y CSRF, usar un filtro JWT propio y definir rules de acceso por endpoint.',
-        'Los roles y permisos deben vivir en el token y validarse en cada request, no en sesion. Esto hace la arquitectura horizontal y escalable.'
+        'Spring Security puede parecer complicado, pero la clave está en entender su cadena de filtros y configurar explícitamente lo que necesitas.',
+        'Para APIs REST stateless, lo más limpio es deshabilitar sesiones y CSRF, usar un filtro JWT propio y definir reglas de acceso por endpoint.',
+        'Los roles y permisos deben vivir en el token y validarse en cada request, no en sesión. Esto hace la arquitectura horizontal y escalable.'
       ],
       en: [
         'Spring Security can feel complex, but the key is understanding its filter chain and configuring only what you actually need.',
@@ -301,14 +301,14 @@ export const blogPosts: BlogPost[] = [
         'Roles and permissions should live in the token and be validated per request, not per session. This enables stateless horizontal scaling.'
       ],
       fr: [
-        'Spring Security peut sembler complexe, mais la cle est de comprendre sa chaine de filtres et de configurer uniquement ce dont vous avez besoin.',
-        'Pour des APIs REST stateless, la meilleure approche est de desactiver les sessions et CSRF, ajouter un filtre JWT personnalise et definir des regles par endpoint.',
-        'Les roles et permissions doivent vivre dans le token et etre valides a chaque requete, pas en session. Cela permet une scalabilite horizontale.'
+        'Spring Security peut sembler complexe, mais la clé est de comprendre sa chaîne de filtres et de configurer uniquement ce dont vous avez besoin.',
+        'Pour des APIs REST stateless, la meilleure approche est de désactiver les sessions et CSRF, ajouter un filtre JWT personnalisé et définir des règles par endpoint.',
+        'Les rôles et permissions doivent vivre dans le token et être validés à chaque requête, pas en session. Cela permet une scalabilité horizontale.'
       ],
       it: [
-        'Spring Security puo sembrare complesso, ma la chiave e capire la sua catena di filtri e configurare solo cio di cui hai bisogno.',
-        'Per API REST stateless, l approccio piu pulito e disabilitare sessioni e CSRF, aggiungere un filtro JWT personalizzato e definire regole per endpoint.',
-        'Ruoli e permessi devono risiedere nel token e essere validati per ogni richiesta, non in sessione. Questo abilitante il scaling orizzontale.'
+        'Spring Security può sembrare complesso, ma la chiave è capire la sua catena di filtri e configurare solo ciò di cui hai bisogno.',
+        'Per API REST stateless, l’approccio più pulito è disabilitare sessioni e CSRF, aggiungere un filtro JWT personalizzato e definire regole per endpoint.',
+        'Ruoli e permessi devono risiedere nel token ed essere validati per ogni richiesta, non in sessione. Questo abilita lo scaling orizzontale.'
       ]
     }
   },
@@ -318,22 +318,22 @@ export const blogPosts: BlogPost[] = [
     readTime: '5 min',
     tags: ['TypeScript', 'JavaScript', 'Backend'],
     title: {
-      es: 'De JavaScript a TypeScript: que cambia realmente en el backend',
+      es: 'De JavaScript a TypeScript: qué cambia realmente en el backend',
       en: 'From JavaScript to TypeScript: What Actually Changes on the Backend',
-      fr: 'De JavaScript a TypeScript: ce qui change vraiment cote backend',
+      fr: 'De JavaScript à TypeScript : ce qui change vraiment côté backend',
       it: 'Da JavaScript a TypeScript: cosa cambia davvero nel backend'
     },
     excerpt: {
-      es: 'Mas alla de los tipos: como TypeScript cambia la arquitectura, el refactor y la confianza en el codigo.',
+      es: 'Más allá de los tipos: cómo TypeScript cambia la arquitectura, el refactor y la confianza en el código.',
       en: 'Beyond types: how TypeScript changes architecture, refactoring confidence and runtime predictability.',
-      fr: 'Au-dela des types: comment TypeScript change l architecture, la confiance dans le refactor et la predictibilite du code.',
-      it: 'Oltre i tipi: come TypeScript cambia l architettura, la confidenza nel refactor e la prevedibilita del codice.'
+      fr: 'Au-delà des types : comment TypeScript change l’architecture, la confiance dans le refactor et la prédictibilité du code.',
+      it: 'Oltre i tipi: come TypeScript cambia l’architettura, la confidenza nel refactor e la prevedibilità del codice.'
     },
     content: {
       es: [
-        'Migrar a TypeScript no es solo poner tipos encima del codigo. Es repensar como estructuras dominios, contratos y capas de tu aplicacion.',
-        'Los beneficios reales aparecen en el refactor: cambias una interfaz y el compilador te senala todos los puntos de rotura antes de ejecutar nada.',
-        'Para el backend, los mayores ganancias son en los contratos de API (request/response shapes), la validacion de entrada y la seguridad de los modelos de datos.'
+        'Migrar a TypeScript no es solo poner tipos encima del código. Es repensar cómo estructuras dominios, contratos y capas de tu aplicación.',
+        'Los beneficios reales aparecen en el refactor: cambias una interfaz y el compilador te señala todos los puntos de rotura antes de ejecutar nada.',
+        'Para el backend, las mayores ganancias están en los contratos de API (request/response shapes), la validación de entrada y la seguridad de los modelos de datos.'
       ],
       en: [
         'Migrating to TypeScript is not just adding types on top of existing code. It is rethinking how you structure domains, contracts and application layers.',
@@ -341,14 +341,14 @@ export const blogPosts: BlogPost[] = [
         'For backends, the biggest wins are in API contracts (request/response shapes), input validation and type-safe data models.'
       ],
       fr: [
-        'Migrer vers TypeScript n est pas juste ajouter des types sur du code existant. C est repenser comment structurer domaines, contrats et couches applicatives.',
-        'Les vrais benefices apparaissent lors du refactor: changez une interface et le compilateur vous montre immediatement chaque point de rupture.',
-        'Pour le backend, les plus grands gains sont dans les contrats API (formes requete/reponse), la validation des entrees et les modeles de donnees types.'
+        'Migrer vers TypeScript n’est pas juste ajouter des types sur du code existant. C’est repenser comment structurer domaines, contrats et couches applicatives.',
+        'Les vrais bénéfices apparaissent lors du refactor : changez une interface et le compilateur vous montre immédiatement chaque point de rupture.',
+        'Pour le backend, les plus grands gains sont dans les contrats API (formes requête/réponse), la validation des entrées et les modèles de données typés.'
       ],
       it: [
         'Migrare a TypeScript non significa solo aggiungere tipi al codice esistente. Significa ripensare come strutturare dominio, contratti e layer applicativi.',
-        'I vantaggi reali emergono nel refactor: cambia un interfaccia e il compilatore mostra immediatamente ogni punto di rottura prima di eseguire qualsiasi cosa.',
-        'Per il backend, i guadagni piu grandi sono nei contratti API (forme request/response), la validazione degli input e i modelli di dati tipizzati.'
+        'I vantaggi reali emergono nel refactor: cambia un’interfaccia e il compilatore mostra immediatamente ogni punto di rottura prima di eseguire qualsiasi cosa.',
+        'Per il backend, i guadagni più grandi sono nei contratti API (forme request/response), la validazione degli input e i modelli di dati tipizzati.'
       ]
     }
   }

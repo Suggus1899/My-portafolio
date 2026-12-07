@@ -1,7 +1,7 @@
 import {NextIntlClientProvider} from 'next-intl';
 import {getMessages, getTranslations, setRequestLocale} from 'next-intl/server';
 import {notFound} from 'next/navigation';
-import {routing} from '@/i18n/routing';
+import {routing, type AppLocale} from '@/i18n/routing';
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -16,11 +16,9 @@ import ScrollProgressBar from '@/components/ScrollProgressBar';
 import ScrollToTop from '@/components/ScrollToTop';
 import SchemaOrg from '@/components/SchemaOrg';
 import { SITE_URL } from '@/config/constants';
-import { getLocalizedAlternates, ogImage, ogLocale } from '@/lib/seo';
+import { getLocalizedAlternates, ogImage, ogLocale, resolveAppLocale } from '@/lib/seo';
 import { Analytics } from '@vercel/analytics/next';
 import { MotionConfig } from 'framer-motion';
-
-type AppLocale = (typeof routing.locales)[number];
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
 const spaceGrotesk = Space_Grotesk({ subsets: ['latin'], variable: '--font-space' });
@@ -33,9 +31,7 @@ export async function generateMetadata({
   params: Promise<{locale: string}>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  const appLocale = routing.locales.includes(locale as AppLocale)
-    ? (locale as AppLocale)
-    : routing.defaultLocale;
+  const appLocale = resolveAppLocale(locale);
 
   const t = await getTranslations({ locale: appLocale, namespace: 'Index' });
 
@@ -77,13 +73,16 @@ export default async function RootLayout({
   // Without this next-intl reads the locale from headers(), which opts every page out of static rendering.
   setRequestLocale(locale);
 
-  const messages = await getMessages();
+  const [messages, tHero] = await Promise.all([
+    getMessages(),
+    getTranslations({ locale: locale as AppLocale, namespace: 'Hero' })
+  ]);
  
   return (
     <html lang={locale} suppressHydrationWarning>
       <head />
       <body className={`${inter.variable} ${spaceGrotesk.variable} font-sans antialiased bg-white text-zinc-900 dark:bg-[#0a0a0a] dark:text-zinc-100 transition-colors duration-300 selection:bg-zinc-800 selection:text-white dark:selection:bg-zinc-200 dark:selection:text-black`} suppressHydrationWarning>
-        <SchemaOrg siteUrl={siteUrl} />
+        <SchemaOrg siteUrl={siteUrl} locale={locale as AppLocale} jobTitle={tHero('role')} />
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
           <NextIntlClientProvider messages={messages}>
             <MotionConfig reducedMotion="user">

@@ -2,9 +2,9 @@ import type { Metadata } from 'next';
 import { setRequestLocale } from 'next-intl/server';
 import { getTranslations } from 'next-intl/server';
 import { useTranslations } from 'next-intl';
-import { Link, routing } from '@/i18n/routing';
-import { getBlogPostsForLocale, type AppLocale } from '@/data/blogPosts';
-import { getLocalizedAlternates, getPageSocial } from '@/lib/seo';
+import { Link, type AppLocale } from '@/i18n/routing';
+import { getBlogPostsForLocale } from '@/data/blogPosts';
+import { getLocalizedAlternates, getPageSocial, resolveAppLocale } from '@/lib/seo';
 
 export async function generateMetadata({
   params
@@ -12,9 +12,7 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  const appLocale = routing.locales.includes(locale as AppLocale)
-    ? (locale as AppLocale)
-    : routing.defaultLocale;
+  const appLocale = resolveAppLocale(locale);
   const t = await getTranslations({ locale: appLocale, namespace: 'Blog' });
 
   return {
@@ -29,9 +27,7 @@ export default async function BlogPage({ params }: { params: Promise<{ locale: s
   const { locale } = await params;
   setRequestLocale(locale);
 
-  const appLocale = routing.locales.includes(locale as AppLocale)
-    ? (locale as AppLocale)
-    : routing.defaultLocale;
+  const appLocale = resolveAppLocale(locale);
 
   return <BlogList locale={appLocale} />;
 }

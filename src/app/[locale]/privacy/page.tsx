@@ -3,7 +3,7 @@ import { setRequestLocale } from 'next-intl/server';
 import { getTranslations } from 'next-intl/server';
 import { useTranslations } from 'next-intl';
 import { EMAIL } from '@/config/constants';
-import { getLocalizedAlternates, getPageSocial } from '@/lib/seo';
+import { getLocalizedAlternates, getPageSocial, resolveAppLocale } from '@/lib/seo';
 
 export async function generateMetadata({
   params
@@ -11,13 +11,14 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: 'Privacy' });
+  const appLocale = resolveAppLocale(locale);
+  const t = await getTranslations({ locale: appLocale, namespace: 'Privacy' });
 
   return {
     title: `${t('title')} | Gustavo Colina`,
     description: t('intro'),
-    alternates: getLocalizedAlternates(locale as 'es' | 'en' | 'fr' | 'it', '/privacy'),
-    ...getPageSocial(locale as 'es' | 'en' | 'fr' | 'it', '/privacy', `${t('title')} | Gustavo Colina`, t('intro'))
+    alternates: getLocalizedAlternates(appLocale, '/privacy'),
+    ...getPageSocial(appLocale, '/privacy', `${t('title')} | Gustavo Colina`, t('intro'))
   };
 }
 

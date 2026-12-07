@@ -3,7 +3,7 @@
 import { useRef, useState } from 'react';
 import { useTranslations, useLocale } from 'next-intl';
 import { useFocusTrap } from '@/hooks/useFocusTrap';
-import { usePathname } from 'next/navigation';
+import { usePathname } from '@/i18n/routing';
 import { Link } from '@/i18n/routing';
 import LanguageSwitcher from './LanguageSwitcher';
 import ThemeSwitcher from './ThemeSwitcher';
@@ -25,13 +25,8 @@ export default function Navbar() {
   ];
 
   const isActive = (href: string, isAnchor: boolean) => {
-    if (isAnchor) {
-      return pathname === `/${locale}` || pathname === '/';
-    }
-    // Remove locale prefix for comparison
-    const pathWithoutLocale = pathname.replace(`/${locale}`, '') || '/';
-    const hrefWithoutLocale = href.replace(`/${locale}`, '') || '/';
-    return pathWithoutLocale === hrefWithoutLocale;
+    if (isAnchor) return false;
+    return pathname === href;
   };
 
   const close = () => setIsOpen(false);
@@ -137,7 +132,7 @@ export default function Navbar() {
               })}
             </nav>
             <div className="mt-auto flex items-center gap-3">
-              <LanguageSwitcher />
+              <LanguageSwitcher openUp />
               <ThemeSwitcher />
             </div>
           </div>

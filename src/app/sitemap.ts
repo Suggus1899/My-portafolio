@@ -3,9 +3,11 @@ import { routing } from '@/i18n/routing';
 import { blogPosts } from '@/data/blogPosts';
 import { SITE_URL } from '@/config/constants';
 
+const SITE_LAST_MODIFIED = new Date('2026-12-07');
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const urls: MetadataRoute.Sitemap = [];
-  const lastModified = new Date();
+  const lastModified = SITE_LAST_MODIFIED;
 
   for (const locale of routing.locales) {
     // Página principal - máxima prioridad

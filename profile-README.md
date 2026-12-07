@@ -3,7 +3,7 @@
 <div align="center">
   <img src="https://github.com/Suggus1899.png" width="120" style="border-radius:50%" alt="Gustavo Colina" />
   <h1>Gustavo Colina · Suggus1899</h1>
-  <h3>Systems Engineer · Full-Stack Developer · Backend-first · Cloud learner</h3>
+  <h3>Systems Engineering Student (UNERG, 2027) · Full-Stack Developer · Backend-first</h3>
 
   <p>
     <a href="https://my-portafolio-puce.vercel.app/en"><img src="https://img.shields.io/badge/Portfolio-000000?style=for-the-badge&logo=vercel&logoColor=white" alt="Portfolio"/></a>
@@ -31,7 +31,7 @@
 
 ## About me
 
-Systems Engineering graduate of the UNERG and full-stack developer with real production experience. I build web, desktop and cross-platform systems that automate operational workflows and eliminate human error, applying Clean Architecture, SOLID and clean domain boundaries across every layer.
+Systems Engineering student at UNERG (expected graduation in 2027) and full-stack developer with production experience. I build web, desktop and cross-platform systems that automate operational workflows and eliminate human error, applying Clean Architecture, SOLID and clear domain boundaries across every layer.
 
 **Shipped in production:**
 - Multi-tenant SaaS with AES-256-GCM encryption, 39 E2E tests (Playwright) and Turborepo monorepo
@@ -57,7 +57,7 @@ Cross-platform client (Flutter/Dart) for Android, iOS and Desktop. Clean Archite
 
 ### Full-Stack Developer Intern · Industrias de Alimentos El Trébol
 **February 2026 – August 2026**
-**LogMaster Desktop** — Access Control and Visitor Management. Requirements gathering, encrypted database design (SQLCipher/AES-256-GCM), Electron + React + TypeScript desktop app and web version. PDF/Excel report generator, differentiated roles (Administrator, Guard, Auditor).
+**Visitors — LogMaster** — Access Control and Visitor Management. Requirements gathering, visit state machine (arrival, admission, temporary exit, re-entry, closure), differentiated roles (Administrator, Guard, Auditor), React/TypeScript web client, Go/Chi API on PostgreSQL, and PDF/Excel audit reporting.
 - Reduced process time from 10 min → under 1 min (90% improvement)
 - AES-256-GCM encryption securing 10,000+ sensitive records
 - Automated reporting system: 200+ PDF/Excel reports/month
@@ -68,9 +68,17 @@ Cross-platform client (Flutter/Dart) for Android, iOS and Desktop. Clean Archite
 
 ### ⭐ Featured
 
-#### [Visitors — LogMaster SaaS](https://github.com/Suggus1899/Visitors)
-Multi-tenant visitor management SaaS with audit trails and regulatory compliance (ARCO/GDPR). Five isolated apps per tenant (landing, platform, admin, auditor, guard/reception). AES-256-GCM PII encryption, 9 rate limiters, 39 Playwright E2E tests.
-- **Stack:** Next.js 14 · React 18 · TypeScript · Node.js · Express · PostgreSQL · Sequelize · Turborepo · Docker · Vitest · Playwright
+#### [Visitors — LogMaster](https://github.com/Suggus1899/Visitors)
+Visitor registration and access management for corporate facilities, including consent, photos and audit records across the full visit lifecycle (arrival, admission, temporary exit, re-entry, closure).
+- **Stack:** Go · Chi · React · TypeScript · PostgreSQL
+
+#### [Trickreport](https://github.com/Suggus1899/Trickreport)
+Multi-tenant help desk for managing support tickets, SLAs, knowledge base, analytics and real-time notifications.
+- **Stack:** Go · Chi · Next.js · TypeScript · PostgreSQL · WebSockets
+
+#### [Chiguire](https://github.com/Suggus1899/Chiguire-app)
+Multi-tenant ERP for Venezuelan businesses with fiscal (SENIAT) and operational workflows designed to keep working offline.
+- **Stack:** Go · Next.js · Flutter · PostgreSQL
 
 #### [Netlab-system](https://github.com/Suggus1899/Netlab-system) · [Live](https://learning-red-one.vercel.app)
 Interactive network simulator for teaching protocols, firewall, and NAT. Students build topologies (PCs, routers, switches, firewalls) with drag-and-drop and run ICMP, ARP, DNS, DHCP, HTTP simulations with packet animation. Guided labs with automatic validation and role-based dashboards.
@@ -120,7 +128,7 @@ Academic platform for tutoring management, student tracking and teacher coordina
 
 ## Education & Certifications
 
-- **Systems Engineering** — Universidad Nacional Experimental de los Llanos Centrales Rómulo Gallegos (UNERG), degree obtained
+- **Systems Engineering** — Universidad Nacional Experimental de los Llanos Centrales Rómulo Gallegos (UNERG), in progress · expected graduation 2027
 - **Data Science, Prompt Engineering, SQL** — DataCamp
 - **Java Fundamentals, OOP, Spring Boot** — TodoCode
 - **Junior Cybersecurity Analyst Career Path** — Cisco Networking Academy · Course completed February 4, 2026
